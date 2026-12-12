@@ -1,0 +1,87 @@
+<!doctype html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>BIOBRO</title>
+<meta name="claude:search" content="BIOBRO is a Mongolian-language biology learning game for 9th graders, with lessons, quizzes, a timed boss battle, XP, streaks, a leaderboard and a meme-style AI tutor. Dark neon gaming dashboard, similar to Duolingo.">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0B1018;--p:#121B27;--g:#65F0B0;--v:#A970FF;--o:#FFA24C;--r:#FF5D6C;--t:#fff;--m:#93A1B5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.55 Nunito,system-ui,sans-serif;display:flex;min-height:100vh}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;line-height:1.25;margin:0 0 12px}h1{font-size:1.5rem}h2{font-size:1.05rem}
+nav{width:210px;padding:18px 10px;background:var(--p);flex:none}nav b{display:block;font:800 1.3rem Unbounded,sans-serif;color:var(--g);text-shadow:0 0 16px var(--g);margin:0 8px 16px}
+button,input{font:inherit;color:var(--t);border-radius:12px;border:1px solid #2a3a50;background:#1a2636;padding:10px 14px}button{cursor:pointer;transition:.15s}button:hover{border-color:var(--g)}button:focus-visible{outline:2px solid var(--v)}
+nav button{display:block;width:100%;text-align:left;border:0;background:none}nav .on{background:#1f3140;color:var(--g)}
+.go{background:var(--g);color:#06140e;font-weight:700;border:0}
+main{flex:1;padding:22px;max-width:900px;min-width:0}.c{background:var(--p);border-radius:18px;padding:16px;margin-bottom:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.grid .c{margin:0}
+.bar{height:10px;background:#243247;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--v),var(--g))}
+small{color:var(--m)}.opt{display:block;width:100%;text-align:left;margin:8px 0}.ok{border-color:var(--g);background:#123a2c;animation:pop .4s}.no{border-color:var(--r);background:#3b1a22;animation:shake .4s}.say{border-left:4px solid var(--v)}
+@keyframes pop{50%{transform:scale(1.03)}}@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media(max-width:700px){body{display:block}nav{width:auto;display:flex;overflow-x:auto;gap:4px;padding:8px}nav b{margin:8px}nav button{width:auto;white-space:nowrap}main{padding:14px}}
+</style></head><body><nav id="nav"></nav><main id="m">Эсүүдийг сэрээж байна… 🧬</main>
+<script>
+// нэр|тайлбар|жишээ|нэр томьёо=тодорхойлолт;…
+const M=`Эсийн бүтэц|Эс бол амьд биеийн бүтэц, үйл ажиллагааны үндсэн нэгж. Ихэнх эс мембран, цитоплазм, удамшлын материалтай.|Сонгины хальсыг микроскопоор харахад эсүүд нь харагдана.|Эсийн мембран=Эсэд бодис орох, гарахыг зохицуулдаг бүрхүүл;Бөөм=Эукариот эсийн ДНХ-ийн ихэнхийг агуулдаг хэсэг;Цитоплазм=Эсийн доторх эрхтэнцрүүд байрладаг орчин
+Эсийн эрхтэнцэр|Эрхтэнцэр бүр эсэд тодорхой үүрэг гүйцэтгэдэг.|Булчингийн эсэд митохондри олон байдаг.|Митохондри=Эсийн амьсгалаар АТФ ихээр үүсгэдэг эрхтэнцэр;Рибосом=Уураг нийлэгжүүлдэг бүтэц;Хлоропласт=Фотосинтез явагддаг эрхтэнцэр
+Фотосинтез|Ургамал гэрлийн энергиэр нүүрсхүчлийн хий, уснаас глюкоз ба хүчилтөрөгч үүсгэнэ: 6CO₂+6H₂O→C₆H₁₂O₆+6O₂|Навч ногоон харагддаг нь хлорофилл ногоон гэрлийг ихээр ойлгодогтой холбоотой.|Хлорофилл=Гэрлийн энерги шингээдэг ногоон пигмент;Глюкоз=Фотосинтезээр үүсдэг энгийн сахар;Амсар=Навчны хийн солилцоо явагддаг нүх
+Эсийн амьсгал|Эс глюкозыг задалж АТФ хэлбэрээр энерги гаргана: C₆H₁₂O₆+6O₂→6CO₂+6H₂O+энерги|Гүйх үед амьсгал түргэсдэг.|АТФ=Эсийн шууд ашигладаг энергийн молекул;Аэроб амьсгал=Хүчилтөрөгчтэй явагддаг амьсгал;Исэлт=Хүчилтөрөгчгүйгээр энерги гаргах нэг зам
+Хүний эрхтэн тогтолцоо|Эс → эд → эрхтэн → эрхтэн тогтолцоо → организм.|Дасгал хийхэд зүрх, уушги, булчин хамтран ажиллана.|Эд=Бүтэц, үүрэг төстэй эсүүдийн бүлэг;Эрхтэн=Хэд хэдэн эдээс тогтсон, тодорхой үүрэгтэй хэсэг;Гомеостаз=Биеийн дотоод орчны харьцангуй тогтвортой байдал
+Хоол боловсруулах|Хоол амнаас улаан хоолой, ходоод, нарийн ба бүдүүн гэдсээр дамжина.|Талхыг удаан зажлахад чихэрлэг амт мэдрэгдэнэ.|Амилаза=Цардуулыг задалдаг фермент;Нарийн гэдэс=Шим тэжээлийн ихэнх нь цусанд шимэгддэг эрхтэн;Элэг=Цөс ялгаруулдаг эрхтэн
+Амьсгалын тогтолцоо|Агаар хамар, мөгөөрсөн хоолой, гуурсаар дамжин уушгинд хүрнэ.|Амьсгал авахад өрц агшиж доошилно.|Цулцан=Уушгинд хийн солилцоо явагддаг жижиг уут;Өрц=Амьсгалахад гол үүрэгтэй булчин;Мөгөөрсөн хоолой=Төвөнхөөс гуурс хүртэлх агаарын зам
+Цусны эргэлт|Зүрх цусыг их ба бага эргэлтээр шахна.|Бугуйн судасны лугшилтаар зүрхний цохилтыг тоолдог.|Артери=Зүрхнээс цус авч явдаг судас;Вен=Зүрх рүү цус авчирдаг судас;Эритроцит=Хүчилтөрөгч зөөдөг цусны улаан эс
+Мэдрэлийн тогтолцоо|Тархи, нугас, мэдрэлүүд мэдээллийг дамжуулж боловсруулна.|Халуун зүйлд хүрмэгц гараа татах нь рефлекс.|Нейрон=Мэдрэлийн дохио дамжуулдаг эс;Синапс=Нейрон дохиогоо дараагийн эсэд дамжуулах холбоос;Бага тархи=Тэнцвэр, хөдөлгөөний зохицлыг хариуцдаг хэсэг
+Генетик, удамшил|Удамшлын мэдээлэл ДНХ-д хадгалагдаж эцэг эхээс үр удамд дамжина.|Хүний биеийн ихэнх эсэд 46 хромосом бий.|Ген=Тодорхой шинжийн мэдээлэл агуулсан ДНХ-ийн хэсэг;Генотип=Организмын генийн бүрдэл;Фенотип=Организмын илрэх шинж тэмдэг
+Экосистем|Амьд биетүүд амьгүй орчинтойгоо харилцан үйлчилнэ.|Хээр тал: өвс → туулай → чоно.|Продуцент=Өөрөө органик бодис нийлэгжүүлдэг организм;Консумент=Бусад организмаар хооллодог организм;Редуцент=Үхсэн биетийг задалдаг организм
+Биологийн олон янз байдал|Амьдралын олон янз байдал ген, зүйл, экосистемийн түвшинд илэрнэ.|Монголд мазаалай, ирвэс зэрэг ховор амьтад бий.|Зүйл=Үржиж үргүй бус үр удам өгдөг төстэй организмын бүлэг;Эндемик=Зөвхөн тодорхой нутагт тархсан зүйл;Дархан цаазат газар=Байгалийг хамгаалах тусгай нутаг`.split('\n').map(l=>{const[n,i,e,t]=l.split('|');return{n,i,e,t:t.split(';').map(x=>x.split('='))}});
+const RIGHT='Чи зүгээр гажируулжийншдээ 🔥',WRONG='Чамаас юм авцөөн 💀';
+const LV=['Cell Rookie','Bio Beginner','Lab Explorer','DNA Detective','Biology Warrior','Cell Specialist','Genetic Genius','Evolution Expert','Bio Scientist','BIOBRO MASTER'];
+const A=[['First Blood','Анхны quiz-ээ дуусга',s=>s.qz>0],['Brain Activated','10 зөв хариул',s=>s.ok>=10],['Perfect Cell','Quiz-д 100% ав',s=>s.perfect],['No Mistakes','Хичээлийн дасгалыг алдаагүй хий',s=>s.clean],['Daily Grinder','7 өдөр дараалан сур',s=>s.streak>=7],['DNA Master','Генетикийн модуль дуусга',s=>s.les[9]],['BIOBRO LEGEND','10-р түвшинд хүр',s=>s.xp>=4500]];
+const D={name:'Bro',av:'🧬',xp:0,streak:0,last:'',ok:0,n:0,qz:0,les:{},got:{},miss:{},mod:{},day:{},week:'',wx:0,sound:1,pub:1};
+let S=structuredClone(D),page=0,Q=null,timer;
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const today=(d=0)=>new Date(Date.now()-d*864e5).toLocaleDateString('en-CA',{timeZone:'Asia/Ulaanbaatar'});
+const week=()=>{const d=new Date(today());d.setUTCDate(d.getUTCDate()-(d.getUTCDay()+6)%7);return d.toISOString().slice(0,10)};
+const level=x=>Math.min(10,Math.floor(x/500)+1),shuf=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+function daily(){if(S.day.d!==today())S.day={d:today(),q:0,l:0,row:0,done:{}};if(S.week!==week()){S.week=week();S.wx=0}if(S.last<today(1))S.streak=0}
+const missions=()=>[['3 хичээл дуусга',S.day.l,3],['10 асуултад хариул',S.day.q,10],['5 дараалан зөв хариул',S.day.row,5]];
+function xp(n){S.xp+=n;S.wx+=n}
+function active(){if(S.last!==today()){S.streak=S.last===today(1)?S.streak+1:1;S.last=today()}}
+function save(){missions().forEach(([,v,g],i)=>{if(v>=g&&!S.day.done[i]){S.day.done[i]=1;xp(100)}});try{localStorage.setItem('biobro',JSON.stringify(S))}catch{}}
+function beep(ok){if(!S.sound)return;try{const c=beep.c||=new AudioContext,o=c.createOscillator(),g=c.createGain();o.frequency.value=ok?660:160;o.type=ok?'triangle':'sawtooth';if(ok)o.frequency.setValueAtTime(990,c.currentTime+.1);g.gain.value=.08;o.connect(g).connect(c.destination);o.start();o.stop(c.currentTime+.28)}catch{}}
+const NAV=['Нүүр','Биологи сурах','Quiz Arena','Boss Battle','Leaderboard','Амжилт','Профайл','Тохиргоо','AI багш'];
+function go(p){clearInterval(timer);Q=null;page=p;$('nav').innerHTML='<b>BIOBRO</b>'+NAV.map((n,i)=>i==4?'':`<button class="${i==p?'on':''}" onclick="go(${i})">${n}</button>`).join('');V[p]();scrollTo(0,0)}
+const show=h=>$('m').innerHTML=h;
+const bar=p=>`<div class="bar"><i style="width:${Math.min(100,p)}%"></i></div>`;
+const badges=()=>'<div class="grid">'+A.map(([n,d,f])=>`<div class="c" style="${f(S)?'border:1px solid var(--g)':'opacity:.45'}"><h2>${f(S)?'🏆':'🔒'} ${n}</h2><small>${d}</small></div>`).join('')+'</div>';
+const stats=()=>{const L=level(S.xp);return`<div class="c"><h1>${S.av} ${esc(S.name)}</h1>Түвшин ${L}: ${LV[L-1]}<br>⚡ ${S.xp} XP 🔥 ${S.streak} өдөр${bar(L>9?100:S.xp%500/5)}<small>${L>9?'Дээд түвшин!':'Дараагийн түвшинд '+(500-S.xp%500)+' XP'}</small></div>`};
+const V=[
+()=>{daily();const done=Object.keys(S.les).length,next=M.findIndex((_,i)=>!S.les[i]);show(`<small>LEARN BIOLOGY. DON'T EMBARRASS YOUR CELLS.</small>${stats()}<div class="c">Нийт ахиц: ${done}/12${bar(done/.12)}<p>Сүүлд дуусгасан: ${Object.keys(S.les).slice(-3).map(i=>M[i].n).join(', ')||'одоохондоо алга'}</p><button class="go" onclick="lesson(${Math.max(0,next)})">Үргэлжлүүлэх</button> <button onclick="start(M.map((_,i)=>i),5)">Өдрийн сорилт</button></div><div class="c"><h2>Өнөөдрийн даалгавар (+100 XP)</h2>${missions().map(([n,v,g])=>`${n} ${Math.min(v,g)}/${g}${bar(v/g*100)}`).join('')}</div><p><button onclick="go(5)">Амжилт: ${A.filter(a=>a[2](S)).length}/7</button></p>`)},
+()=>show('<h1>Биологи сурах</h1><div class="grid">'+M.map((m,i)=>`<button class="c" onclick="lesson(${i})">${S.les[i]?'✅':'🧫'} ${m.n}</button>`).join('')+'</div>'),
+()=>show(`<h1>Quiz Arena</h1><div class="c"><button class="go" onclick="start(M.map((_,i)=>i),10)">Санамсаргүй 10 асуулт</button> <button onclick="start(M.map((_,i)=>i),10,30)">Хугацаатай (30 сек)</button> <button onclick="start(weak(),8)">Сул сэдвээ давтах</button></div>`),
+()=>show(`<div class="c" style="text-align:center"><div style="font-size:4rem">👾</div><h1>МУТАНТ БОСС ГАРЧ ИРЛЭЭ</h1><p>20 асуулт, 10 минут. 70%-иас дээш авбал ялна (+200 XP, өдөрт нэг удаа).</p><button class="go" onclick="start(M.map((_,i)=>i),20,600,1)">Тулалдах</button></div>`),
+()=>{},
+()=>show('<h1>Амжилт</h1>'+badges()),
+()=>show(`${stats()}<div class="c">Дууссан хичээл: ${Object.keys(S.les).length}<br>Хариулсан: ${S.n}, нарийвчлал: ${S.n?Math.round(S.ok/S.n*100):0}%<h2>Сэдвийн үзүүлэлт</h2>${Object.entries(S.mod).map(([i,[o,n]])=>`${M[i].n}: ${Math.round(o/n*100)}%${bar(o/n*100)}`).join('')||'Quiz тоглоход энд гарна.'}</div>`),
+()=>show(`<h1>Тохиргоо</h1><div class="c">Нэр<br><input id="nm" maxlength="20" value="${esc(S.name)}"><p>${['🧬','🦠','🧠','🐸','🐺','👾'].map(a=>`<button onclick="S.name=$('nm').value||'Bro';S.av='${a}';save();go(7)">${a}</button>`).join(' ')}</p><p><button onclick="S.name=$('nm').value||'Bro';save();go(7)">Нэр хадгалах</button> <button onclick="S.sound^=1;save();go(7)">Дуу: ${S.sound?'асаалттай':'унтраалттай'}</button></p></div>`),
+()=>show(`<h1>AI багш</h1><div class="c"><input id="ask" style="width:100%" placeholder="Ойлгохгүй зүйлээ асуу"><p><button class="go" onclick="tutor($('ask').value)">Асуух</button> <button onclick="tutor('Миний сул сэдвүүдэд давтлагын төлөвлөгөө, 3 дасгал асуулт өг: '+weak().map(i=>M[i].n).join(', '))">Давтлагын төлөвлөгөө</button></p><div id="out" style="white-space:pre-wrap"></div></div>`)];
+const weak=()=>{const w=Object.entries(S.mod).filter(([,[o,n]])=>o/n<.7).map(x=>+x[0]);return w.length?w:M.map((_,i)=>i)};
+async function ask(prompt,el){el.textContent='Бодож байна…';try{const r=await fetch('/api/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:prompt.slice(0,1500)})}),d=await r.json();if(!r.ok)throw 0;el.textContent=d.text}catch{el.textContent='AI хариулж чадсангүй. Дараа дахин оролдоорой.'}}
+const tutor=q=>q&&ask(q,$('out'));
+function lesson(i){clearInterval(timer);const m=M[i];show(`<h1>${m.n}</h1><div class="c"><div style="font-size:3rem">🔬</div><p>${m.i}</p><p><b>Бодит жишээ:</b> ${m.e}</p></div><div class="c"><h2>Нэр томьёо (дарж тодорхойлолтыг нээ)</h2>${m.t.map(([a,b])=>`<details><summary>${a}</summary>${b}</details>`).join('')}</div><button class="go" onclick="start([${i}],6,0,0,${i})">Модулийн шалгалт</button>`)}
+function start(mods,n,sec=0,boss=0,les=null){daily();let pool=mods.flatMap(m=>M[m].t.flatMap(([a,b],j)=>[0,1,2].map(type=>({m,a,b,type,id:m+'.'+j+'.'+type}))));
+const list=shuf(pool).slice(0,n);if(boss)list.sort((a,b)=>a.type-b.type);Q={list,i:0,ok:0,bad:[],boss,les,end:sec?Date.now()+sec*1000:0,sec};clearInterval(timer);if(sec)timer=setInterval(()=>{if(!Q)return;const left=Math.ceil((Q.end-Date.now())/1000);if($('tm'))$('tm').textContent='⏱ '+Math.max(0,left);if(left<=0)finish()},500);question()}
+function question(){const q=Q.list[Q.i],all=M[q.m].t,other=shuf(all.filter(x=>x[0]!=q.a))[0];let text,opts;
+if(q.type==0){text='Аль нэр томьёо вэ: '+q.b+'?';opts=shuf(all.map(x=>x[0]));q.c=q.a}
+else if(q.type==1){const t=Math.random()<.5;text=`Үнэн үү, худал уу: «${q.a}» гэдэг нь «${t?q.b:other[1]}».`;opts=['Үнэн','Худал'];q.c=t?'Үнэн':'Худал'}
+else{text='Нөхөж бич: ______ гэдэг нь '+q.b+'.';q.c=q.a}
+q.text=text;show(`<small>${Q.i+1}/${Q.list.length} · ${['Хялбар','Дунд','Хэцүү'][q.type]} <span id="tm"></span></small>${bar(Q.i/Q.list.length*100)}<div class="c"><h2>${text}</h2>${opts?opts.map(o=>`<button class="opt" onclick="answer(this.textContent,this)">${o}</button>`).join(''):`<input id="in" autocomplete="off"> <button class="opt go" onclick="answer($('in').value,this)">Шалгах</button>`}</div><div id="fb"></div>`)}
+function answer(v,btn){const q=Q.list[Q.i];if(q.done||!v.trim())return;q.done=1;const ok=v.trim().toLowerCase()==q.c.toLowerCase();document.querySelectorAll('.opt').forEach(b=>b.disabled=true);btn.className='opt '+(ok?'ok':'no');beep(ok);active();daily();
+S.n++;S.day.q++;const s=S.mod[q.m]||=[0,0];s[1]++;Q.row=ok?(Q.row||0)+1:0;S.run=ok?(S.run||0)+1:0;S.day.row=Math.max(S.day.row,S.run);
+let gain=0;if(ok){Q.ok++;S.ok++;s[0]++;if(!S.got[q.id]){S.got[q.id]=1;xp(gain=20)}}else Q.bad.push(q);save();
+$('fb').innerHTML=`<div class="c say"><h2>${ok?RIGHT:WRONG}</h2>${gain?'<b>+20 XP</b><br>':''}<b>${q.a}</b>: ${q.b}.<p id="ai"></p><button class="go" onclick="next()">Үргэлжлүүлэх</button></div>`;
+if(!Q.boss)ask(`Сэдэв: ${M[q.m].n}. Асуулт: ${q.text} Зөв хариулт: ${q.c}. Сурагчийн хариулт: ${v}. Системийн дүгнэлт: ${ok?'ЗӨВ':'БУРУУ'} (өөрчлөхгүй). Өмнөх дараалсан зөв: ${Q.row}. BRO, W, L, GG зэргийг хааяа хэрэглэн 1-2 өгүүлбэр шинэ мем тайлбар бич. "${ok?RIGHT:WRONG}" хэллэгийг давтах хэрэггүй.`,$('ai'))}
+function next(){if(++Q.i<Q.list.length)question();else finish()}
+function finish(){clearInterval(timer);const{ok,bad,list,boss,les}=Q,p=Math.round(ok/list.length*100);S.qz++;if(p==100)S.perfect=1;let bonus=0;
+if(les!==null&&p>=50){if(p==100)S.clean=1;if(!S.les[les]){S.les[les]=1;S.day.l++;xp(bonus=50)}}
+if(boss&&p>=70&&S.boss!==today()){S.boss=today();xp(bonus=200)}save();const retry=bad.map(q=>({...q,done:0}));
+show(`<div class="c"><h1>${boss?(p>=70?'GG! Босс унав 🏆':'Босс амьд үлдлээ'):'Дүн'}: ${p}%</h1>${ok}/${list.length} зөв ${bonus?`· +${bonus} XP`:''}${les!==null&&p<50?'<p>Хичээл дуусгахад 50% хэрэгтэй.</p>':''}</div>${bad.map(q=>`<div class="c">${q.text}<br><b>${q.c}</b> (${q.a}: ${q.b})</div>`).join('')}<button class="go" id="re">${bad.length?'Алдсанаа давтах':'Нүүр рүү'}</button>`);
+$('re').onclick=()=>{if(!retry.length)return go(0);Q={list:retry,i:0,ok:0,bad:[],boss:0,les:null};question()}}
+try{S={...D,...JSON.parse(localStorage.getItem('biobro'))}}catch{}
+daily();go(0);
+</script></body></html>
